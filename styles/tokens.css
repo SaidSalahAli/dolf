@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Design tokens — the single source of every colour, type size, space and motion value.
+   Components never use raw values; they use these variables.
+   ========================================================================== */
+:root{
+  color-scheme:light;
+
+  /* Brand palette: navy (brand), sand (Eastern Province), gulf (Arabian Gulf) */
+  --navy:#0B1E3F;
+  --deep:#071530;
+  --sand:#E8DFCE;
+  --gulf:#38B6D8;
+  --gulf-ink:#1B7FA3;      /* gulf dark enough to read on light backgrounds */
+  --white:#FFFFFF;
+  --mute:#56627A;          /* secondary text on light */
+  --mute-d:#B8C3D8;        /* secondary text on dark */
+
+  /* Type families */
+  --f-display:"IBM Plex Sans Condensed","IBM Plex Sans Arabic",sans-serif;
+  --f-text:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --d:var(--f-display);    /* short alias used across components */
+
+  /* Type scale (fluid) */
+  --t-hero:clamp(58px,10.6vw,184px);
+  --t-h1:clamp(52px,7.8vw,132px);
+  --t-h2:clamp(42px,5.4vw,92px);
+  --t-h3:clamp(28px,2.6vw,42px);
+  --t-statement:clamp(34px,4.6vw,72px);
+  --t-lead:clamp(18px,1.5vw,21px);
+  --t-body:17px;
+  --t-small:15px;
+
+  /* Space */
+  --w-max:1320px;
+  --gutter:clamp(20px,4vw,48px);
+  --s-section:clamp(100px,15vh,180px);
+  --s-block:clamp(40px,6vh,72px);
+
+  /* Shape */
+  --r-card:10px;
+  --r-pill:999px;
+
+  /* Motion */
+  --e-out:cubic-bezier(.2,.7,.2,1);
+  --e-inout:cubic-bezier(.7,0,.2,1);
+  --d-fast:.3s;
+  --d-mid:.6s;
+  --d-slow:.9s;
+
+  /* Layers */
+  --z-content:3;
+  --z-nav:40;
+  --z-overlay:100;
+}
+
+/* Tones: every section takes one. Components read --bg, --fg, --fg-2, --line and --accent,
+   so the same component works on any background. */
+.tone-white{--bg:var(--white);--fg:var(--navy);--fg-2:var(--mute);--line:rgba(11,30,63,.14);--accent:var(--gulf-ink);--btn-bg:var(--navy);--btn-fg:var(--white)}
+.tone-sand {--bg:var(--sand);--fg:var(--navy);--fg-2:var(--mute);--line:rgba(11,30,63,.16);--accent:var(--gulf-ink);--btn-bg:var(--navy);--btn-fg:var(--white)}
+.tone-navy {--bg:var(--navy);--fg:var(--white);--fg-2:var(--mute-d);--line:rgba(255,255,255,.16);--accent:var(--gulf);--btn-bg:var(--gulf);--btn-fg:var(--deep)}
+.tone-deep {--bg:var(--deep);--fg:var(--white);--fg-2:var(--mute-d);--line:rgba(255,255,255,.16);--accent:var(--gulf);--btn-bg:var(--gulf);--btn-fg:var(--deep)}
+.tone-gulf {--bg:var(--gulf);--fg:var(--deep);--fg-2:rgba(7,21,48,.72);--line:rgba(7,21,48,.22);--accent:var(--white);--btn-bg:var(--deep);--btn-fg:var(--white)}
+[class*="tone-"]{background:var(--bg);color:var(--fg)}

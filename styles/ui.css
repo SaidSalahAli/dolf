@@ -1,0 +1,108 @@
+/* ==========================================================================
+   UI components: navigation, buttons, small text pieces, logos, prose, footer
+   ========================================================================== */
+
+/* Navigation: logo, the chapter being read, two words on the right, and a reading line */
+nav{position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);color:var(--white);transition:background .4s}
+nav.solid{background:rgba(7,21,48,.86);backdrop-filter:blur(12px)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.nl{display:flex;align-items:center;gap:22px;min-width:0}
+.brand img{height:34px;width:auto;display:block}
+.chapter{position:relative;display:block;height:1.4em;overflow:hidden;padding-left:22px;border-left:1px solid rgba(255,255,255,.22);font-size:var(--t-small);white-space:nowrap;color:rgba(255,255,255,.78)}
+.chapter:empty{border-color:transparent}
+.chapter>span{display:block;overflow:hidden;text-overflow:ellipsis;animation:chIn .6s var(--e-out) both}
+@keyframes chIn{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+.progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gulf);transform:scaleX(var(--p,0));transform-origin:0 50%;pointer-events:none}
+.nr{display:flex;gap:30px;align-items:center;font-size:var(--t-small)}
+.talk{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:2px;transition:background-size var(--d-fast)}
+.talk:hover{background-size:100% 1px}
+.menu-b{display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:inherit;min-height:44px;cursor:pointer;padding:0}
+.mb-i{display:grid;gap:5px;width:22px}
+.mb-i i{display:block;height:1.5px;background:currentColor;transition:transform .4s var(--e-inout)}
+.mb-i i:last-child{width:14px;justify-self:end}
+.menu-open .mb-i i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.menu-open .mb-i i:last-child{width:22px;transform:translateY(-3.25px) rotate(-45deg)}
+.menu-open nav{background:transparent;backdrop-filter:none}
+.menu-open .chapter,.menu-open .progress{opacity:0}
+html.menu-open{overflow:hidden}
+
+/* Side rail: after the first scroll on wide screens. No background; it inverts against whatever is under it. */
+nav.side{left:auto;width:76px;bottom:0;mix-blend-mode:difference}
+nav.side .bar{position:absolute;inset:0;width:auto;max-width:none;padding:26px 0 30px;height:auto;flex-direction:column;justify-content:space-between;align-items:center;animation:railIn .7s var(--e-out) both}
+nav.side .nl{flex-direction:column;flex:1;justify-content:center;order:2;gap:0}
+nav.side .brand{display:none}
+nav.side .chapter{writing-mode:vertical-rl;transform:rotate(180deg);height:auto;max-height:40vh;width:1.4em;padding:0;border:0;color:var(--white)}
+nav.side .chapter>span{animation-name:chInV}
+nav.side .nr{display:contents}
+nav.side .menu-b{order:1}
+nav.side .menu-b{font-size:0;gap:0;width:44px;justify-content:center}
+nav.side .talk{order:3;writing-mode:vertical-rl;transform:rotate(180deg);background-image:none;padding:0}
+nav.side .talk:hover{opacity:.7}
+nav.side .progress{left:0;right:auto;top:0;bottom:0;width:1px;height:auto;background:var(--white);opacity:.9;transform:scaleY(var(--p,0));transform-origin:50% 0}
+nav:not(.side) .bar{animation:barIn .6s var(--e-out) both}
+.menu-open nav.side{mix-blend-mode:normal;width:auto;left:0}
+.menu-open nav.side .bar{left:auto;width:76px}
+.menu-open nav.side .progress,.menu-open nav.side .chapter{opacity:0}
+@keyframes railIn{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes barIn{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes chInV{from{transform:translateX(-60%);opacity:0}to{transform:none;opacity:1}}
+
+/* Menu: the whole screen, one page per line, with what it holds beside it */
+.menu-panel{position:fixed;inset:0;z-index:-1;background:var(--deep);overflow:auto;padding:104px 0 32px;display:flex}
+.menu-panel[hidden]{display:none}
+.menu-panel>.w{display:flex;flex-direction:column;justify-content:space-between;gap:48px;width:100%}
+.menu-list{border-top:1px solid rgba(255,255,255,.12)}
+.menu-list a{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:clamp(8px,1.3vh,16px) 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ml{display:block;overflow:hidden;font:500 clamp(32px,min(5.4vw,6.4vh),76px)/1 var(--d);letter-spacing:-.035em}
+.ml>span{display:block;animation:mIn .8s var(--e-out) both;animation-delay:calc(var(--i)*55ms + 80ms);transition:transform .45s var(--e-out),color .3s}
+.mn{font-size:var(--t-small);color:rgba(255,255,255,.5);text-align:right;transition:color .3s;animation:fIn .6s ease both;animation-delay:calc(var(--i)*55ms + 300ms)}
+.menu-list a:hover .ml>span{transform:translateX(18px)}
+.menu-list a:hover .mn{color:var(--white)}
+.menu-list a[aria-current="page"] .ml>span{color:var(--gulf)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:var(--t-small);color:rgba(255,255,255,.7);animation:fIn .6s ease .5s both}
+.menu-foot a:hover{color:var(--white)}
+.menu-foot a:first-child{color:var(--gulf)}
+.menu-list li:nth-child(1){--i:0}.menu-list li:nth-child(2){--i:1}.menu-list li:nth-child(3){--i:2}.menu-list li:nth-child(4){--i:3}.menu-list li:nth-child(5){--i:4}.menu-list li:nth-child(6){--i:5}.menu-list li:nth-child(7){--i:6}.menu-list li:nth-child(8){--i:7}.menu-list li:nth-child(9){--i:8}
+@keyframes mIn{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fIn{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.talk{display:none}.mn{display:none}.chapter{padding-left:16px;max-width:44vw}.nl{gap:16px}.brand img{height:30px}}
+@media(prefers-reduced-motion:reduce){.chapter>span,.ml>span,.mn,.menu-foot,nav .bar{animation:none!important}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 30px;border-radius:var(--r-pill);background:var(--btn-bg,var(--gulf));color:var(--btn-fg,var(--deep));font-weight:500;transition:background var(--d-fast),color var(--d-fast)}
+.btn:hover{background:var(--white);color:var(--deep)}
+.tone-white .btn:hover,.tone-sand .btn:hover{background:var(--gulf-ink);color:var(--white)}
+.btn-line{display:inline-flex;align-items:center;height:52px;padding:0 24px;border:1px solid currentColor;border-radius:var(--r-pill);font-weight:500;transition:background var(--d-fast)}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
+
+/* Small text pieces */
+.kicker{display:block;font-size:var(--t-small);color:var(--accent);margin-bottom:20px}
+.lead{max-width:560px;color:var(--fg-2,var(--mute-d));font-size:var(--t-lead);font-weight:300}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:14px;padding:6px 12px;border-radius:var(--r-pill);border:1px solid var(--line)}
+
+/* Split text: each line, word or letter is its own element so motion can address it */
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block}
+.wo{display:inline-block;white-space:nowrap}
+.ch{display:inline-block}
+
+/* Logos: one ink colour at rest, brand colour on hover, sized by equal visual area */
+.logo{display:block;width:auto;height:auto;max-width:100%;filter:brightness(0);opacity:.62;transition:filter var(--d-mid),opacity var(--d-mid)}
+.tone-navy .logo,.tone-deep .logo{filter:brightness(0) invert(1);opacity:.7}
+.logo-cell:hover .logo{filter:none;opacity:1}
+
+/* Long text */
+.prose{max-width:720px}
+.prose h2{font:500 clamp(28px,2.6vw,40px)/1.05 var(--d);letter-spacing:-.02em;margin:48px 0 16px}
+.prose h2:first-child{margin-top:0}
+.prose p{font-size:19px;line-height:1.7;margin-top:16px}
+.prose ul{margin:18px 0 0;padding-left:22px;list-style:disc}
+.prose li{font-size:19px;line-height:1.6;margin-top:8px}
+
+/* Footer */
+footer.site{border-top:1px solid var(--line);padding:28px 0 36px}
+footer.site .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:var(--t-small)}
+footer.site .links{display:flex;gap:26px;flex-wrap:wrap}
+footer.site .fbrand{display:flex;align-items:center;gap:16px}
+footer.site .fbrand img{height:32px;width:auto}

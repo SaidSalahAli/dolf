@@ -1,0 +1,57 @@
+/* Homepage-only pieces: the opening screen, the dotted year, and the AI Expert verb staircase */
+
+/* Home hero is larger than inner heroes */
+.hero.home{height:100svh;min-height:640px}
+.hero.home h1{font-size:var(--t-hero);line-height:.88}
+.hero.home h1 .ln:nth-child(2){padding-left:12vw}
+@media(max-width:700px){.hero.home h1 .ln:nth-child(2){padding-left:0}}
+
+/* Opening screen: logo and loading line, then strata open onto the hero */
+.gate,.veil{display:none}
+.gated .veil{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;pointer-events:none}
+.veil i{flex:1;background:var(--deep);margin-bottom:-1px}
+.gated .gate{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.gate .gm{height:clamp(64px,7vw,96px);width:auto}
+.gate .gl{display:block;width:160px;height:1px;margin-top:32px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.gate .gl b{position:absolute;inset:0;background:var(--gulf);transform:scaleX(0);transform-origin:left}
+.pre .hero.home h1 .ln>span{transform:translateY(110%)}
+.pre .hero.home .hero-row,.pre nav{opacity:0}
+
+/* Story: the year drawn in dots; the section takes each era's colour */
+#story{--sb:#E8DFCE;--sf:#0B1E3F;--sm:#56627A;--sa:#1B7FA3;background:var(--sb);color:var(--sf)}
+#story .pin{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:110px 0 60px}
+#yrDots{display:block;width:100%;height:clamp(200px,36vh,400px)}
+.yr-cap{margin-top:28px;max-width:420px;color:var(--sm);font-size:19px}
+.eras{position:relative;padding-left:36px}
+.eras::before,.eras .fl{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--sf);opacity:.15}
+.eras .fl{background:var(--sa);opacity:1;transform:scaleY(0);transform-origin:top}
+.eras li{padding:18px 0;transition:opacity .4s}
+.mo .eras li{opacity:.3}
+.mo .eras li.on{opacity:1}
+.eras small{display:block;font-size:var(--t-small);color:var(--sm);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.eras h3{font:500 clamp(34px,3.8vw,60px)/1 var(--d);letter-spacing:-.02em;transition:color .4s}
+.eras li.cur h3{color:var(--sa)}
+.eras p{color:var(--sm);transition:max-height .5s,margin .5s}
+.mo .eras p{max-height:0;overflow:hidden}
+.mo .eras li.cur p{max-height:90px;margin-top:10px}
+@media(max-width:900px){#story .pin{grid-template-columns:1fr}.mo .eras li{opacity:1}.mo .eras p{max-height:none;margin-top:8px}}
+
+/* AI Expert: one large verb per stage on a staircase that climbs with the scroll */
+#expert{overflow:hidden}
+#expert .pin{height:100svh;min-height:620px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:20px;padding:110px 0 40px}
+.ex-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.ex-intro h2{font:500 clamp(24px,2.2vw,34px)/1.2 var(--d);letter-spacing:-.01em;max-width:560px;color:#D5DCEA}
+.big{--step:6vw;position:relative;overflow:hidden;font:600 clamp(96px,17vw,290px)/1 var(--d);letter-spacing:-.05em;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 32%,#000 68%,transparent 100%)}
+.big-reel{position:absolute;left:0;top:calc(50% - .5em);will-change:transform}
+.big-reel span{display:block;height:1em;line-height:1;white-space:nowrap;transition:color .5s,-webkit-text-stroke-color .5s}
+.big-reel span:nth-child(2){margin-left:var(--step)}
+.big-reel span:nth-child(3){margin-left:calc(2 * var(--step))}
+.big-reel span:nth-child(4){margin-left:calc(3 * var(--step))}
+.big-reel span:nth-child(5){margin-left:calc(4 * var(--step))}
+.mo .big-reel span{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.24)}
+.mo .big-reel span.on{color:var(--white);-webkit-text-stroke-color:rgba(255,255,255,0)}
+.ex-foot{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;color:var(--mute-d)}
+#exN{font:500 18px var(--d);color:var(--gulf);font-variant-numeric:tabular-nums}
+.ex-foot i{display:block;height:1px;background:rgba(255,255,255,.18);position:relative}
+.ex-foot b{position:absolute;inset:0;background:var(--gulf);transform:scaleX(0);transform-origin:left}
+@media(max-width:900px){#expert .pin{height:auto;min-height:0;display:block}.big{overflow:visible;-webkit-mask-image:none;mask-image:none;font-size:18vw;margin:40px 0}.big-reel{position:static}.big-reel span:nth-child(n),.mo .big-reel span:nth-child(n){margin-left:0;color:var(--white);-webkit-text-stroke:0}.ex-foot{display:none}}
