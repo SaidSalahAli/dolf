@@ -29,6 +29,12 @@ export default function NavBar() {
       const side = y > 60 && wide.matches
       el.classList.toggle('side', side)
       el.classList.toggle('solid', y > 60 && !side)
+      // The rail takes dark ink over light tones (white, sand, gulf) and white ink over navy
+      if (side) {
+        const under = document.elementsFromPoint(window.innerWidth - 38, window.innerHeight / 2).find((n) => !el.contains(n))
+        const tone = (under?.closest('[class*="tone-"]')?.className.match(/tone-(\w+)/) || [])[1]
+        el.classList.toggle('ink-dark', tone === 'white' || tone === 'sand' || tone === 'gulf')
+      }
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (bar.current) bar.current.style.setProperty('--p', String(max > 0 ? Math.min(1, y / max) : 0))
       // The chapter is the last marked section whose top has passed a line a third of the way down the screen

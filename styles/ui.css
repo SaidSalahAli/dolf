@@ -27,20 +27,21 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;height:76
 html.menu-open{overflow:hidden}
 
 /* Side rail: after the first scroll on wide screens. No background; it inverts against whatever is under it. */
-nav.side{left:auto;width:76px;bottom:0;mix-blend-mode:difference}
+nav.side{left:auto;width:76px;bottom:0;transition:color .35s}
+nav.side.ink-dark{color:var(--navy)}
 nav.side .bar{position:absolute;inset:0;width:auto;max-width:none;padding:26px 0 30px;height:auto;flex-direction:column;justify-content:space-between;align-items:center;animation:railIn .7s var(--e-out) both}
 nav.side .nl{flex-direction:column;flex:1;justify-content:center;order:2;gap:0}
 nav.side .brand{display:none}
-nav.side .chapter{writing-mode:vertical-rl;transform:rotate(180deg);height:auto;max-height:40vh;width:1.4em;padding:0;border:0;color:var(--white)}
+nav.side .chapter{writing-mode:vertical-rl;transform:rotate(180deg);height:auto;max-height:40vh;width:1.4em;padding:0;border:0;color:inherit}
 nav.side .chapter>span{animation-name:chInV}
 nav.side .nr{display:contents}
 nav.side .menu-b{order:1}
 nav.side .menu-b{font-size:0;gap:0;width:44px;justify-content:center}
 nav.side .talk{order:3;writing-mode:vertical-rl;transform:rotate(180deg);background-image:none;padding:0}
 nav.side .talk:hover{opacity:.7}
-nav.side .progress{left:0;right:auto;top:0;bottom:0;width:1px;height:auto;background:var(--white);opacity:.9;transform:scaleY(var(--p,0));transform-origin:50% 0}
+nav.side .progress{left:0;right:auto;top:0;bottom:0;width:1px;height:auto;background:currentColor;opacity:.9;transform:scaleY(var(--p,0));transform-origin:50% 0}
 nav:not(.side) .bar{animation:barIn .6s var(--e-out) both}
-.menu-open nav.side{mix-blend-mode:normal;width:auto;left:0}
+.menu-open nav.side{width:auto;left:0;color:var(--white)}
 .menu-open nav.side .bar{left:auto;width:76px}
 .menu-open nav.side .progress,.menu-open nav.side .chapter{opacity:0}
 @keyframes railIn{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}

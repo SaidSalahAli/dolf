@@ -81,6 +81,6 @@ Logos are cached by browsers for 30 days, so whenever the files change, raise `L
 ## Header
 
 The header holds the logo, the name of the chapter being read, "Talk to us" and "Menu". A thin gulf line under it shows how far down the page you are.
-On screens wider than 900px it moves to a thin rail on the right edge once you scroll: menu at the top, the chapter written vertically in the middle, "Talk to us" at the bottom, and the reading line along its edge. The rail has no background and uses `mix-blend-mode: difference`, so it stays readable on every tone. On phones it stays a bar at the top.
+On screens wider than 900px it moves to a thin rail on the right edge once you scroll: menu at the top, the chapter written vertically in the middle, "Talk to us" at the bottom, and the reading line along its edge. The rail has no background; it reads the tone under it and takes navy ink on white, sand and gulf, white ink on navy. On phones it stays a bar at the top.
 Chapters come from `data-chapter` on sections. Section components set it for you (Hero uses its kicker, StackCards and Split use their title, LogoMarquee says "Clients", CtaBand says "Contact"); pass `chapter` to Statement or HorizontalPanels to name one. A section without a chapter keeps the previous one.
 The menu covers the whole screen: one page per line, with one sentence from `nav[].note` in `lib/data/site.ts`. Smooth scrolling pauses while it is open (`dolf:menu` event).
